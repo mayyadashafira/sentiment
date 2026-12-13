@@ -28,7 +28,7 @@ const ID_WORDS=new Set(['yang','dan','saya','aku','kamu','tidak','nggak','gak','
 const looksIndo=t=>t.toLowerCase().split(/[^a-z]+/).filter(w=>ID_WORDS.has(w)).length>=2;
 /* ---------- DistilBERT lewat API (Hugging Face Spaces) ---------- */
 /* Isi url dengan alamat Space Anda setelah dibuat, mis. 'https://username-sentiment-distilbert.hf.space'. Kosong = DistilBERT nonaktif. */
-const API={url:'',timeoutMs:60000};
+const API={url:'https://api-sentiment-production.up.railway.app',timeoutMs:60000};
 const apiOn=()=>/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(API.url);
 const mdl=()=>{const r=document.querySelector('input[name="mdl"]:checked');return apiOn()&&r?r.value:'linear'};
 const mkAdd=box=>(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;box.appendChild(e);return e};
