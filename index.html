@@ -14,7 +14,7 @@
 <header>
   <h1>Peta opini publik dari 1,6 juta tweet</h1>
   <p>Ringkasan hasil analisis Big Data dan NLP pada dataset Sentiment140, dari pembersihan data sampai model yang bisa Anda coba langsung di halaman ini.</p>
-  <nav><a href="#coba">Coba model</a><a href="#pemakaian">Pemakaian</a><a href="#data">Data</a><a href="#kata">Kata</a><a href="#model">Model</a><a href="#bigdata">Big Data</a></nav>
+  <nav><a href="#coba">Coba model</a><a href="#csv">Unggah CSV</a><a href="#pemakaian">Pemakaian</a><a href="#data">Data</a><a href="#kata">Kata</a><a href="#model">Model</a><a href="#bigdata">Big Data</a></nav>
 </header>
 
 <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
@@ -24,16 +24,40 @@
   <div>
     <h2>Coba prediksi sentimen</h2>
     <p class="lead">Tulis kalimat dalam bahasa Inggris. Model dilatih pada tweet berbahasa Inggris, jadi kalimat bahasa lain tidak akan terbaca dengan baik.</p>
-    <textarea id="txt" aria-label="Teks yang akan dianalisis" placeholder="Contoh: I love this so much, best day ever!"></textarea>
+    <textarea id="txt" maxlength="500" aria-label="Teks yang akan dianalisis" placeholder="Contoh: I love this so much, best day ever!"></textarea>
     <div class="row"><button class="go" id="go" disabled>Memuat model…</button><span class="cap">Atau tekan Ctrl+Enter</span></div>
+    <label class="cap consent"><input type="checkbox" id="simpan"> Simpan teks saya di database cloud untuk evaluasi model. Jangan menulis data pribadi.</label>
+    <fieldset class="mode" id="modebox"><legend class="cap">Model</legend>
+      <label class="cap"><input type="radio" name="mdl" value="linear" checked> Linear (di peramban)</label>
+      <label class="cap"><input type="radio" name="mdl" value="bert" disabled> DistilBERT (lewat API)</label>
+      <label class="cap"><input type="radio" name="mdl" value="both" disabled> Bandingkan keduanya</label>
+    </fieldset>
+    <p class="cap" id="modenote"></p>
     <div class="row" id="ex"></div>
   </div>
   <div aria-live="polite" id="res"><p class="out">Hasil akan muncul di sini.</p></div>
 </section>
 
+<h2 id="csv">Analisis banyak teks sekaligus (CSV)</h2>
+<p class="lead">Unggah file CSV berisi teks bahasa Inggris, pilih kolom teksnya, lalu model linear di peramban memberi label pada setiap baris dan hasilnya bisa diunduh (DistilBERT hanya untuk satu kalimat per kali). File diproses di peramban Anda; isinya tidak dikirim ke server dan tidak masuk statistik pemakaian.</p>
+<section class="panel" id="csvbox">
+  <div class="row"><input type="file" id="csvfile" accept=".csv,.tsv,.txt,text/csv" aria-label="Pilih berkas CSV"><span class="cap">Maksimal 25 MB dan 200.000 baris.</span></div>
+  <div id="csvctl" hidden>
+    <div class="row">
+      <label class="cap">Kolom teks <select id="csvcol"></select></label>
+      <label class="cap"><input type="checkbox" id="csvhead"> Baris pertama adalah judul kolom</label>
+      <button class="go" id="csvgo">Analisis semua baris</button>
+    </div>
+    <p class="cap" id="csvinfo"></p>
+    <progress id="csvprog" max="100" value="0" hidden aria-label="Kemajuan analisis"></progress>
+  </div>
+  <div id="csvres" aria-live="polite"></div>
+</section>
+
 <h2 id="pemakaian">Pemakaian model</h2>
-<p class="lead">Setiap prediksi yang dijalankan pengunjung disimpan di database cloud tanpa teks aslinya, lalu diringkas di sini. Penilaian benar atau salah dari pengunjung ikut dihitung.</p>
+<p class="lead">Setiap prediksi yang dijalankan pengunjung disimpan di database cloud, lalu diringkas di sini. Teksnya ikut tersimpan hanya jika pengunjung mencentang izin di kotak prediksi. Penilaian benar atau salah dari pengunjung ikut dihitung.</p>
 <section class="kpis" id="cloudkpis" aria-label="Statistik pemakaian"><p class="cap">Memuat statistik…</p></section>
+<p class="cap" id="permodel"></p>
 
 <h2 id="data">Data</h2>
 <p class="lead">Dari data mentah ke data bersih: label seimbang, sebagian kecil duplikat dibuang, dan pola waktu diperiksa agar tidak bocor ke model.</p>
@@ -64,7 +88,7 @@
 <p class="lead">Waktu proses tiap tahap pada PySpark. Tahap terberat adalah memilih model dan membersihkan teks (ada pengacakan data antar partisi).</p>
 <div class="panel"><h3>Waktu proses per tahap (detik)</h3><div class="chart h340"><canvas id="c-time"></canvas></div><p class="cap">Dijalankan di Colab dengan 2 core, bukan klaster, sehingga angkanya tidak mewakili kecepatan di klaster.</p></div>
 
-<footer>Sumber: notebook Sentiment140_Kel2_revisi.ipynb dan paket model sentiment140_model_export. Label pada Sentiment140 dibuat otomatis dari emotikon, bukan oleh manusia, sehingga akurasi sekitar 78% sudah wajar untuk model berbasis kata. Model tidak memahami sarkasme dan konteks kalimat. Prediksi dihitung di peramban Anda dan teks yang Anda ketik tidak dikirim ke server. Yang disimpan di database cloud hanya hasilnya (label, skor, keyakinan) dan penilaian benar atau salah, tanpa teks dan tanpa identitas.</footer>
+<footer>Sumber: notebook Sentiment140_Kel2_revisi.ipynb dan paket model sentiment140_model_export. Label pada Sentiment140 dibuat otomatis dari emotikon, bukan oleh manusia, sehingga akurasi sekitar 78% sudah wajar untuk model linear berbasis kata. DistilBERT hasil fine-tuning (notebook Sentiment140_Kel2_FineTuning_DistilBERT) mencapai akurasi uji 84,9% pada 302.793 tweet, tetapi tetap bisa keliru pada sarkasme dan bahasa selain Inggris. Prediksi model linear dihitung di peramban Anda. Mode DistilBERT dan Bandingkan mengirim teks ke server API di Hugging Face Spaces; kode API tidak menyimpan atau mencatat teks. Jika kotak “Simpan teks saya” dicentang, teks yang Anda ketik ikut disimpan di database cloud (Supabase) untuk evaluasi model, dan pengunjung lain tidak bisa membacanya. Kotak itu tidak tercentang bawaan. Tanpa centang, hanya label, skor, keyakinan, dan penilaian benar atau salah yang disimpan. Berkas CSV yang Anda unggah diproses di peramban dan tidak dikirim ke server. Dasbor ini tidak meminta nama atau akun.</footer>
 </div>
 
 <script src="vendor/chart.umd.js"></script>
