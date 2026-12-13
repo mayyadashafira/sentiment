@@ -71,3 +71,10 @@ fieldset.mode legend{padding:0;margin-bottom:4px}
 .mres h3.mh{margin:0 0 6px;font-size:.95rem;color:var(--mute);font-weight:600}
 .try.wide{grid-template-columns:1fr}
 @media(max-width:760px){.cmp{grid-template-columns:1fr}}
+/* --- bagian DistilBERT --- */
+h3.sub{font-size:1.05rem;margin:32px 0 4px}
+td.good{font-weight:700}
+td.ok{background:var(--posbg);font-weight:700}
+td.bad{background:var(--negbg)}
+.bex{list-style:none;padding:0;margin:8px 0 0}
+.bex li{padding:6px 0;border-bottom:1px solid var(--line)}

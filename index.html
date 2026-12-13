@@ -27,6 +27,7 @@
     <textarea id="txt" maxlength="500" aria-label="Teks yang akan dianalisis" placeholder="Contoh: I love this so much, best day ever!"></textarea>
     <div class="row"><button class="go" id="go" disabled>Memuat model…</button><span class="cap">Atau tekan Ctrl+Enter</span></div>
     <label class="cap consent"><input type="checkbox" id="simpan"> Simpan teks saya di database cloud untuk evaluasi model. Jangan menulis data pribadi.</label>
+    <p class="cap" id="srvnote">Mode DistilBERT dan Bandingkan mengirim teks ke server API (Hugging Face Spaces) untuk diproses. Kode API tidak menyimpan atau mencatat teks.</p>
     <fieldset class="mode" id="modebox"><legend class="cap">Model</legend>
       <label class="cap"><input type="radio" name="mdl" value="linear" checked> Linear (di peramban)</label>
       <label class="cap"><input type="radio" name="mdl" value="bert" disabled> DistilBERT (lewat API)</label>
@@ -86,12 +87,11 @@
 
 <h2 id="bigdata">Big Data</h2>
 <p class="lead">Waktu proses tiap tahap pada PySpark. Tahap terberat adalah memilih model dan membersihkan teks (ada pengacakan data antar partisi).</p>
-<div class="panel"><h3>Waktu proses per tahap (detik)</h3><div class="chart h340"><canvas id="c-time"></canvas></div><p class="cap">Dijalankan di Colab dengan 2 core, bukan klaster, sehingga angkanya tidak mewakili kecepatan di klaster.</p></div>
-
-<footer>Sumber: notebook Sentiment140_Kel2_revisi.ipynb dan paket model sentiment140_model_export. Label pada Sentiment140 dibuat otomatis dari emotikon, bukan oleh manusia, sehingga akurasi sekitar 78% sudah wajar untuk model linear berbasis kata. DistilBERT hasil fine-tuning (notebook Sentiment140_Kel2_FineTuning_DistilBERT) mencapai akurasi uji 84,9% pada 302.793 tweet, tetapi tetap bisa keliru pada sarkasme dan bahasa selain Inggris. Prediksi model linear dihitung di peramban Anda. Mode DistilBERT dan Bandingkan mengirim teks ke server API di Hugging Face Spaces; kode API tidak menyimpan atau mencatat teks. Jika kotak “Simpan teks saya” dicentang, teks yang Anda ketik ikut disimpan di database cloud (Supabase) untuk evaluasi model, dan pengunjung lain tidak bisa membacanya. Kotak itu tidak tercentang bawaan. Tanpa centang, hanya label, skor, keyakinan, dan penilaian benar atau salah yang disimpan. Berkas CSV yang Anda unggah diproses di peramban dan tidak dikirim ke server. Dasbor ini tidak meminta nama atau akun.</footer>
+<div class="panel"><h3>Waktu proses per tahap (detik)</h3><div class="chart h340"><canvas id="c-time"></canvas></div></div>
 </div>
 
 <script src="vendor/chart.umd.js"></script>
 <script src="app.js"></script>
+<script src="bert-model.js"></script>
 </body>
 </html>

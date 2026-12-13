@@ -1,0 +1,123 @@
+{
+ "model": "distilbert-base-uncased",
+ "epochs": 3,
+ "batch": 16,
+ "lr": 2e-05,
+ "max_len": 128,
+ "n_train": 200000,
+ "n_val": 20000,
+ "n_test": 302793,
+ "gpu": "Tesla T4",
+ "cpu_core": 2,
+ "waktu_finetuning_dtk": 1729,
+ "baseline": {
+  "model": "LinearSVC (regParam=0.01), TF-IDF unigram",
+  "accuracy": 0.7843,
+  "precision": 0.772,
+  "recall": 0.8025,
+  "f1": 0.7869,
+  "auc": 0.8553
+ },
+ "test": {
+  "accuracy": 0.848547,
+  "precision": 0.853237,
+  "recall": 0.839291,
+  "f1": 0.846206,
+  "auc": 0.925
+ },
+ "ci_akurasi": [
+  0.8473,
+  0.8498
+ ],
+ "confusion": {
+  "tn": 130771,
+  "fp": 21701,
+  "fn": 24158,
+  "tp": 126163
+ },
+ "validasi": [
+  {
+   "epoch": 1,
+   "loss": 0.3538,
+   "accuracy": 0.8444,
+   "f1": 0.8471,
+   "auc": 0.9255
+  },
+  {
+   "epoch": 2,
+   "loss": 0.3557,
+   "accuracy": 0.8509,
+   "f1": 0.8477,
+   "auc": 0.9307
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4228,
+   "accuracy": 0.8511,
+   "f1": 0.8495,
+   "auc": 0.9281
+  }
+ ],
+ "epoch_terbaik": 3,
+ "kecepatan": [
+  {
+   "mode": "GPU T4, batch 64",
+   "ms": 0.3,
+   "p95": null,
+   "per_detik": 2896.9
+  },
+  {
+   "mode": "CPU float32, 1 tweet per permintaan",
+   "ms": 73.0,
+   "p95": 150.4,
+   "per_detik": null
+  },
+  {
+   "mode": "CPU float32, batch 32",
+   "ms": 46.5,
+   "p95": null,
+   "per_detik": 21.5
+  },
+  {
+   "mode": "CPU int8, 1 tweet per permintaan",
+   "ms": 34.6,
+   "p95": 86.7,
+   "per_detik": null
+  },
+  {
+   "mode": "CPU int8, batch 32",
+   "ms": 39.5,
+   "p95": null,
+   "per_detik": 25.3
+  }
+ ],
+ "int8": {
+  "n": 5000,
+  "acc_fp32": 0.854,
+  "acc_int8": 0.8482,
+  "label_sama": 0.9374,
+  "mb_fp32": 255,
+  "mb_int8": 132
+ },
+ "label_berisik": {
+  "jumlah_diperiksa": 10,
+  "contoh": [
+   {
+    "teks": "Received the new tiffanys catalog in the mail. I am loving the new items.",
+    "label": "negatif"
+   },
+   {
+    "teks": "http the comments are brilliant.",
+    "label": "negatif"
+   },
+   {
+    "teks": "@user I think so congrats on the 10k time!",
+    "label": "negatif"
+   },
+   {
+    "teks": "@user you're a really good role model ! and of course, you are beautiful. loveu!",
+    "label": "negatif"
+   }
+  ]
+ }
+}
