@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dasbor Sentimen Sentiment140</title>
+<meta name="description" content="Dasbor hasil analisis Big Data dan NLP pada 1,6 juta tweet Sentiment140, lengkap dengan alat uji prediksi sentimen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Peta opini publik dari 1,6 juta tweet</h1>
+  <p>Ringkasan hasil analisis Big Data dan NLP pada dataset Sentiment140, dari pembersihan data sampai model yang bisa Anda coba langsung di halaman ini.</p>
+  <nav><a href="#coba">Coba model</a><a href="#pemakaian">Pemakaian</a><a href="#data">Data</a><a href="#kata">Kata</a><a href="#model">Model</a><a href="#bigdata">Big Data</a></nav>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Ringkasan"></section>
+<p class="cap" id="metaline"></p>
+
+<section class="try panel" id="coba">
+  <div>
+    <h2>Coba prediksi sentimen</h2>
+    <p class="lead">Tulis kalimat dalam bahasa Inggris. Model dilatih pada tweet berbahasa Inggris, jadi kalimat bahasa lain tidak akan terbaca dengan baik.</p>
+    <textarea id="txt" aria-label="Teks yang akan dianalisis" placeholder="Contoh: I love this so much, best day ever!"></textarea>
+    <div class="row"><button class="go" id="go" disabled>Memuat model…</button><span class="cap">Atau tekan Ctrl+Enter</span></div>
+    <div class="row" id="ex"></div>
+  </div>
+  <div aria-live="polite" id="res"><p class="out">Hasil akan muncul di sini.</p></div>
+</section>
+
+<h2 id="pemakaian">Pemakaian model</h2>
+<p class="lead">Setiap prediksi yang dijalankan pengunjung disimpan di database cloud tanpa teks aslinya, lalu diringkas di sini. Penilaian benar atau salah dari pengunjung ikut dihitung.</p>
+<section class="kpis" id="cloudkpis" aria-label="Statistik pemakaian"><p class="cap">Memuat statistik…</p></section>
+
+<h2 id="data">Data</h2>
+<p class="lead">Dari data mentah ke data bersih: label seimbang, sebagian kecil duplikat dibuang, dan pola waktu diperiksa agar tidak bocor ke model.</p>
+<div class="grid2">
+  <div class="panel"><h3>Distribusi label</h3><div class="chart h220"><canvas id="c-label"></canvas></div><p class="cap" id="cap-label"></p></div>
+  <div class="panel"><h3>Jumlah baris di tiap tahap pembersihan</h3><div id="funnel"></div><p class="cap" id="cap-funnel"></p></div>
+</div>
+<div class="grid2">
+  <div class="panel"><h3>Proporsi tweet positif per jam</h3><div class="chart"><canvas id="c-hour"></canvas></div><p class="cap" id="cap-hour"></p></div>
+  <div class="panel"><h3>Jumlah tweet per hari</h3><div class="chart"><canvas id="c-day"></canvas></div><p class="cap" id="cap-day">Hanya hari yang memiliki data.</p></div>
+</div>
+
+<h2 id="kata">Kata</h2>
+<p class="lead">Kata yang sering muncul belum tentu membedakan sentimen. Skor log-odds menunjukkan kata yang benar-benar khas untuk satu kelas.</p>
+<div class="grid2">
+  <div class="panel"><h3>10 kata paling sering</h3><div class="chart h320"><canvas id="c-freq"></canvas></div><p class="cap">Hampir semua kata umum muncul di kedua kelas. Hanya “not” dan “no” yang jelas condong ke negatif.</p></div>
+  <div class="panel"><h3>Kata paling khas per kelas</h3><div class="chart h320"><canvas id="c-disc"></canvas></div><p class="cap">Log-odds, hanya kata yang muncul minimal 200 kali. Makin jauh dari 0, makin khas. Nama tokoh bisa muncul karena peristiwa saat data dikumpulkan.</p></div>
+</div>
+
+<h2 id="model">Model</h2>
+<p class="lead">18 kombinasi algoritma, fitur, dan parameter dibandingkan pada data validasi. Data uji baru dipakai sekali, setelah model dipilih.</p>
+<div class="grid2">
+  <div class="panel"><h3>Papan peringkat (data validasi)</h3><div class="scrollx"><table id="board"></table></div><button class="more" id="more">Tampilkan semua</button></div>
+  <div class="panel"><h3>Latih dan uji</h3><table id="tt"></table><p class="cap" id="cap-tt"></p></div>
+</div>
+
+<h2 id="bigdata">Big Data</h2>
+<p class="lead">Waktu proses tiap tahap pada PySpark. Tahap terberat adalah memilih model dan membersihkan teks (ada pengacakan data antar partisi).</p>
+<div class="panel"><h3>Waktu proses per tahap (detik)</h3><div class="chart h340"><canvas id="c-time"></canvas></div><p class="cap">Dijalankan di Colab dengan 2 core, bukan klaster, sehingga angkanya tidak mewakili kecepatan di klaster.</p></div>
+
+<footer>Sumber: notebook Sentiment140_Kel2_revisi.ipynb dan paket model sentiment140_model_export. Label pada Sentiment140 dibuat otomatis dari emotikon, bukan oleh manusia, sehingga akurasi sekitar 78% sudah wajar untuk model berbasis kata. Model tidak memahami sarkasme dan konteks kalimat. Prediksi dihitung di peramban Anda dan teks yang Anda ketik tidak dikirim ke server. Yang disimpan di database cloud hanya hasilnya (label, skor, keyakinan) dan penilaian benar atau salah, tanpa teks dan tanpa identitas.</footer>
+</div>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
